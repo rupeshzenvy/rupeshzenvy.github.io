@@ -1,0 +1,36 @@
+Options -Indexes -MultiViews
+# the export writes work/x.html AND a work/x/ data folder; without this Apache
+# 301s /work/x -> /work/x/ and then 403s on the folder
+DirectorySlash Off
+RewriteEngine On
+
+# www -> apex (canonical origin, matches metadataBase)
+RewriteCond %{HTTP_HOST} ^www\.zenvystudios\.com$ [NC]
+RewriteRule ^ https://zenvystudios.com%{REQUEST_URI} [R=301,L]
+
+# force https
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# Next asks for work/x/__next.work.$d$slug.__PAGE__.txt but the export writes
+# work/x/__next.work/$d$slug/__PAGE__.txt (prefetch only; a miss just means a slower click)
+RewriteRule ^(.*)__next\.(work)\.([^./]+)\.(__PAGE__\.txt)$ $1__next.$2/$3/$4 [L]
+
+# clean URLs: /work/x -> work/x.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(html|txt|xml)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(mp4|webp|jpg|png|glb)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>

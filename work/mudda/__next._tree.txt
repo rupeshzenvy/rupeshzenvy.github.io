@@ -1,0 +1,8 @@
+:HL["/_next/static/chunks/31vmc6qomi1d0.css","style"]
+:HL["/_next/static/media/302e299477a6b6a6.p.05jg9y75_vufd.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap","style"]
+:HL["/brand/zenvy-logo-white.png","image"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"mudda","s":[]},"h":65632,"c":"$Q3"}]]
+1:[["children",{"s":"work","h":131168,"c":"$Q2"}]]
+0:{"b":"Xb7NcQp8gMph-nRd1OB2-","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
